@@ -3,30 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sun Shader Version 1</title>
-    <style>
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        overflow-x: hidden;
-        overflow-y: auto;
-        background: #000;
-        height: 300vh; /* 3x viewport height for scroll */
-      }
-      canvas {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        display: block;
-        z-index: 1;
-      }
-    </style>
+    <title>Photoyoshi Style Gallery</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <canvas id="c"></canvas>
-    <script src="main.js"></script>
+    <header class="header">
+      <nav class="nav">
+        <a href="#" class="nav-link">Work</a>
+        <a href="#" class="nav-link">About</a>
+      </nav>
+    </header>
+
+    <main class="gallery-container">
+      <div class="gallery" id="gallery">
+        <!-- Images will be dynamically inserted here -->
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <h2 class="category-title">Interior <span class="count">(42)</span></h2>
+        <p class="photo-count">/100Photos</p>
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="grid">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="1" y="1" width="4" height="4" />
+            <rect x="6" y="1" width="4" height="4" />
+            <rect x="11" y="1" width="4" height="4" />
+            <rect x="1" y="6" width="4" height="4" />
+            <rect x="6" y="6" width="4" height="4" />
+            <rect x="11" y="6" width="4" height="4" />
+            <rect x="1" y="11" width="4" height="4" />
+            <rect x="6" y="11" width="4" height="4" />
+            <rect x="11" y="11" width="4" height="4" />
+          </svg>
+        </button>
+        <button class="view-btn" data-view="full">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="1" y="1" width="6" height="6" />
+            <rect x="9" y="1" width="6" height="6" />
+            <rect x="1" y="9" width="6" height="6" />
+            <rect x="9" y="9" width="6" height="6" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <script src="gallery.js"></script>
   </body>
 </html>
