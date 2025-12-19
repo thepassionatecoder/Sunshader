@@ -40,8 +40,8 @@ async function start() {
   gl.bufferData(
     gl.ARRAY_BUFFER,
     new Float32Array([
-      -1, -1,  1, -1, -1,  1,
-      -1,  1,  1, -1,  1,  1
+      -1, -1, 1, -1, -1, 1,
+      -1, 1, 1, -1, 1, 1,
     ]),
     gl.STATIC_DRAW
   );
@@ -54,10 +54,11 @@ async function start() {
   const u_resolution = gl.getUniformLocation(program, "u_resolution");
   const u_mouse = gl.getUniformLocation(program, "u_mouse");
 
-  let mouseX = 0, mouseY = 0;
-  window.addEventListener("mousemove", e => {
-    mouseX = e.clientX / canvas.width * 2 - 1;
-    mouseY = -(e.clientY / canvas.height * 2 - 1);
+  let mouseX = 0;
+  let mouseY = 0;
+  window.addEventListener("mousemove", (e) => {
+    mouseX = (e.clientX / canvas.width) * 2 - 1;
+    mouseY = -((e.clientY / canvas.height) * 2 - 1);
   });
 
   function render(t) {
