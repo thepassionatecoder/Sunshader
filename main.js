@@ -53,18 +53,42 @@ async function start() {
   const u_time = gl.getUniformLocation(program, "u_time");
   const u_resolution = gl.getUniformLocation(program, "u_resolution");
   const u_mouse = gl.getUniformLocation(program, "u_mouse");
+  const u_scrollProgress = gl.getUniformLocation(program, "u_scrollProgress");
 
   let mouseX = 0;
   let mouseY = 0;
+  let scrollProgress = 0;
+
+  // Smooth easing function (ease-in-out cubic)
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  // Calculate scroll progress with smooth easing
+  function updateScrollProgress() {
+    const scrollY = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const rawProgress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+    scrollProgress = easeInOutCubic(rawProgress);
+  }
+
   window.addEventListener("mousemove", (e) => {
     mouseX = (e.clientX / canvas.width) * 2 - 1;
     mouseY = -((e.clientY / canvas.height) * 2 - 1);
   });
 
+  window.addEventListener("scroll", () => {
+    updateScrollProgress();
+  });
+
+  // Initialize scroll progress
+  updateScrollProgress();
+
   function render(t) {
     gl.uniform1f(u_time, t * 0.001);
     gl.uniform2f(u_resolution, canvas.width, canvas.height);
     gl.uniform2f(u_mouse, mouseX, mouseY);
+    gl.uniform1f(u_scrollProgress, scrollProgress);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     requestAnimationFrame(render);
