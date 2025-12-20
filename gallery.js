@@ -200,6 +200,16 @@ function createGalleryItem(imageData, index, layoutItem) {
     console.warn(`Failed to load image ${index + 1}: ${imageData.url}`);
   };
   
+  // Add click handler to open detail view
+  item.style.cursor = 'pointer';
+  item.addEventListener('click', () => {
+    // Calculate the actual index in the base image set (not repeated)
+    const baseIndex = index % GALLERY_CONFIG.totalImages;
+    if (window.showDetailView) {
+      window.showDetailView(baseIndex);
+    }
+  });
+  
   item.appendChild(img);
   return item;
 }

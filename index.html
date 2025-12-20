@@ -12,7 +12,6 @@
         <h1 class="name-title">Ganesh Partheeban</h1>
         
         <div class="category-section">
-          <p class="category-label">Category</p>
           <p class="category-value">Landscape</p>
         </div>
         
@@ -29,6 +28,28 @@
       </div>
     </main>
 
+    <!-- Detail View -->
+    <div class="detail-view" id="detailView">
+      <div class="detail-header">
+        <div class="detail-logo">GP</div>
+        <button class="detail-close" id="detailClose">Close</button>
+      </div>
+      
+      <div class="detail-content">
+        <div class="detail-category">Landscape</div>
+        <div class="detail-main-image-container">
+          <img class="detail-main-image" id="detailMainImage" src="" alt="Main image" />
+        </div>
+      </div>
+      
+      <div class="detail-thumbnails-container">
+        <div class="detail-thumbnails" id="detailThumbnails">
+          <!-- Thumbnails will be dynamically inserted here -->
+        </div>
+      </div>
+    </div>
+
     <script src="gallery.js"></script>
+    <script src="detail.js"></script>
   </body>
 </html>
