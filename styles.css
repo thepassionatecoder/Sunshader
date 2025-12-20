@@ -98,7 +98,7 @@ body {
 .gallery-container {
   width: calc(100vw - 300px);
   height: 100vh;
-  padding: 80px 120px 200px 0;
+  padding: 0 120px 0 0;
   margin-left: 300px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -109,6 +109,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  box-sizing: border-box;
 }
 
 .gallery-container::-webkit-scrollbar {
@@ -131,14 +132,19 @@ body {
 .gallery {
   display: grid;
   grid-template-columns: repeat(5, var(--portrait-width));
-  grid-auto-rows: var(--portrait-height);
-  gap: var(--gap);
+  grid-template-rows: repeat(4, 211px);
+  column-gap: var(--gap);
+  row-gap: calc((957px - (4 * 211px)) / 5);
   min-width: max-content;
   width: max-content;
-  height: fit-content;
-  padding: var(--container-padding-v) 0;
+  height: 957px;
+  padding-top: calc((957px - (4 * 211px)) / 5);
+  padding-bottom: calc((957px - (4 * 211px)) / 5);
+  margin: 0;
   will-change: transform;
-  align-content: center;
+  align-content: start;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .gallery-item {
@@ -162,28 +168,30 @@ body {
 /* Portrait images - exact Figma dimensions: 168 × 211 */
 .gallery-item.portrait {
   width: var(--portrait-width);
-  height: var(--portrait-height);
+  height: 211px;
 }
 
 .gallery-item.portrait img {
   width: var(--portrait-width);
-  height: var(--portrait-height);
+  height: 211px;
   object-fit: cover;
   clip-path: inset(0);
 }
 
-/* Landscape images - container: 168 × 211 with 58px top/bottom padding */
-/* Image size: 168 × (211 - 58 - 58) = 168 × 95 */
+/* Landscape images - container: 168 × 211, image centered vertically */
+/* Image size: 168 × 95 */
 .gallery-item.landscape {
   width: var(--portrait-width);
-  height: var(--portrait-height);
-  padding: var(--landscape-padding) 0;
+  height: 211px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
 }
 
 .gallery-item.landscape img {
   width: var(--portrait-width);
-  height: calc(var(--portrait-height) - (var(--landscape-padding) * 2));
+  height: 95px;
   object-fit: cover;
   clip-path: inset(0);
 }
