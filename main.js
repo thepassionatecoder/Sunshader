@@ -98,3 +98,34 @@ async function start() {
 }
 
 start();
+
+/* ================================
+   DOM Gallery Wave (Non-WebGL)
+   ================================ */
+
+   const galleryContainer = document.querySelector(".gallery-container");
+
+   function setupGalleryWave() {
+     const items = document.querySelectorAll(".gallery-item");
+     if (!galleryContainer || !items.length) return;
+   
+     galleryContainer.addEventListener("scroll", () => {
+       const scrollX = galleryContainer.scrollLeft;
+   
+       items.forEach((item, index) => {
+         const baseOffset =
+           parseFloat(
+             getComputedStyle(item).getPropertyValue("--base-offset")
+           ) || 0;
+   
+         const wave =
+           Math.sin(scrollX * 0.01 + index * 0.6) * 24;
+   
+         item.style.transform = `translateY(${baseOffset + wave}px)`;
+       });
+     });
+   }
+   
+   // Run after images are injected
+   window.addEventListener("load", setupGalleryWave);
+   
