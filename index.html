@@ -3,52 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Photoyoshi Style Gallery</title>
+    <title>Ganesh Partheeban - Gallery</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="header">
-      <nav class="nav">
-        <a href="#" class="nav-link">Work</a>
-        <a href="#" class="nav-link">About</a>
-      </nav>
-    </header>
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <h1 class="name-title">Ganesh Partheeban</h1>
+        
+        <div class="category-section">
+          <p class="category-label">Category</p>
+          <p class="category-value">Landscape</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link">Snaps</a>
+          <a href="#" class="sidebar-link">About</a>
+        </nav>
+      </div>
+    </aside>
 
     <main class="gallery-container">
       <div class="gallery" id="gallery">
         <!-- Images will be dynamically inserted here -->
       </div>
     </main>
-
-    <footer class="footer">
-      <div class="footer-content">
-        <h2 class="category-title">Interior <span class="count">(42)</span></h2>
-        <p class="photo-count">/100Photos</p>
-      </div>
-      <div class="view-toggle">
-        <button class="view-btn active" data-view="grid">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <rect x="1" y="1" width="4" height="4" />
-            <rect x="6" y="1" width="4" height="4" />
-            <rect x="11" y="1" width="4" height="4" />
-            <rect x="1" y="6" width="4" height="4" />
-            <rect x="6" y="6" width="4" height="4" />
-            <rect x="11" y="6" width="4" height="4" />
-            <rect x="1" y="11" width="4" height="4" />
-            <rect x="6" y="11" width="4" height="4" />
-            <rect x="11" y="11" width="4" height="4" />
-          </svg>
-        </button>
-        <button class="view-btn" data-view="full">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <rect x="1" y="1" width="6" height="6" />
-            <rect x="9" y="1" width="6" height="6" />
-            <rect x="1" y="9" width="6" height="6" />
-            <rect x="9" y="9" width="6" height="6" />
-          </svg>
-        </button>
-      </div>
-    </footer>
 
     <script src="gallery.js"></script>
   </body>
