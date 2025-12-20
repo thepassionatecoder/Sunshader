@@ -52,6 +52,35 @@ function createThumbnails(images, currentIndex) {
   });
 }
 
+// Align thumbnails with the left edge of the centered main image
+function alignThumbnailsWithMainImage() {
+  const mainImageContainer = document.querySelector('.detail-main-image-container');
+  const thumbnailsContainer = document.querySelector('.detail-thumbnails-container');
+  
+  if (mainImageContainer && thumbnailsContainer) {
+    // Wait for image to load to get accurate dimensions
+    const img = mainImageContainer.querySelector('.detail-main-image');
+    if (img.complete) {
+      updateThumbnailAlignment();
+    } else {
+      img.addEventListener('load', updateThumbnailAlignment);
+    }
+  }
+}
+
+function updateThumbnailAlignment() {
+  const mainImageContainer = document.querySelector('.detail-main-image-container');
+  const thumbnailsContainer = document.querySelector('.detail-thumbnails-container');
+  
+  if (mainImageContainer && thumbnailsContainer) {
+    const containerRect = mainImageContainer.getBoundingClientRect();
+    const leftEdge = containerRect.left;
+    
+    // Set the left padding of thumbnails container to match the main image's left edge
+    thumbnailsContainer.style.paddingLeft = `${leftEdge}px`;
+  }
+}
+
 // Show detail view with specific image
 function showDetailView(imageIndex) {
   const images = getAllGalleryImages();
@@ -68,6 +97,14 @@ function showDetailView(imageIndex) {
   
   detailView.classList.add('active');
   document.body.style.overflow = 'hidden';
+  
+  // Align thumbnails after a brief delay to ensure layout is complete
+  setTimeout(() => {
+    alignThumbnailsWithMainImage();
+  }, 100);
+  
+  // Also align on window resize
+  window.addEventListener('resize', updateThumbnailAlignment);
 }
 
 // Hide detail view
