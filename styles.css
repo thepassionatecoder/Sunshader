@@ -196,11 +196,16 @@ body {
 
 /* Wavy effect - vertical offset based on column index (0-4 for 5 columns) */
 /* Using translateY only, not affecting horizontal layout */
-.gallery-item[data-column="0"] { transform: translateY(0px); }
-.gallery-item[data-column="1"] { transform: translateY(8px); }
-.gallery-item[data-column="2"] { transform: translateY(-4px); }
-.gallery-item[data-column="3"] { transform: translateY(12px); }
-.gallery-item[data-column="4"] { transform: translateY(-8px); }
+.gallery-item {
+  --base-offset: 0px;
+}
+
+.gallery-item[data-column="0"] { --base-offset: 0px; }
+.gallery-item[data-column="1"] { --base-offset: 8px; }
+.gallery-item[data-column="2"] { --base-offset: -4px; }
+.gallery-item[data-column="3"] { --base-offset: 12px; }
+.gallery-item[data-column="4"] { --base-offset: -8px; }
+
 
 /* Fade effect classes - applied via JavaScript */
 .gallery-item.focused {
