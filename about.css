@@ -50,7 +50,6 @@ body {
   color: var(--text-light);
   overflow-x: hidden;
   overflow-y: auto;
-  min-height: 100vh;
   margin: 0;
   padding: 0;
   width: 100vw;
@@ -111,19 +110,19 @@ body {
 .about-container {
   display: grid;
   grid-template-columns: 1fr 691px;
-  min-height: 100vh;
   padding: 0;
   margin: 0;
   width: 100vw;
   max-width: 100vw;
   overflow-x: hidden;
+  overflow-y: visible;
 }
 
 /* Left Column - Scrolling Content */
 .about-content {
   padding: 320px 112px 320px 120px;
   max-width: 100%;
-  overflow-y: auto;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -215,107 +214,150 @@ body {
 
 /* Featured Section */
 .section-heading {
-  font-size: 24px;
+  font-size: 60px;
   font-weight: 700;
+  line-height: 60px;
   color: var(--text-light);
-  margin-bottom: 32px;
-}
-
-.featured-table {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.featured-row {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 40px;
-  align-items: baseline;
   margin-bottom: 40px;
-  width: 100%;
-  max-width: 100%;
 }
 
-.featured-row:last-child {
-  margin-bottom: 0;
-}
-
-.featured-label {
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--text-light);
-  opacity: 0.8;
-  white-space: nowrap;
-  padding-top: 0;
-}
-
-.featured-items {
+.featured-list {
   display: flex;
   flex-direction: column;
   gap: 0;
+  width: 100%;
 }
 
-.featured-item {
-  font-size: 16px;
+.featured-item-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  padding: 76px 0 92px 0;
+  cursor: pointer;
+}
+
+.featured-item-row .featured-item-text {
+  position: relative;
+}
+
+.featured-item-row::after {
+  content: '';
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  width: 1488px;
+  height: 1px;
+  background: linear-gradient(90deg, hsla(0, 0%, 67%, 0.7) 0%, hsla(0, 0%, 25%, 0.7) 96.2%);
+}
+
+.featured-item-row:last-child {
+  padding: 76px 0;
+}
+
+.featured-item-row:last-child::after {
+  display: none;
+}
+
+.featured-item-text {
+  font-size: 36px;
   font-weight: 400;
+  line-height: 42px;
   color: var(--text-light);
-  line-height: 1.8;
   opacity: 0.9;
+  flex: 1;
+  padding: 36px 0;
+  display: inline-block;
+}
+
+.featured-hover-rectangle {
+  position: absolute;
+  right: 0;
+  bottom: calc(92px + 36px + 38px - 180px);
+  width: 320px;
+  height: 180px;
+  background-color: rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.featured-item-row:hover .featured-hover-rectangle {
+  opacity: 1;
 }
 
 /* Timeline Section */
 .timeline {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 0;
 }
 
 .timeline-item {
+  position: relative;
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 40px;
   align-items: baseline;
   width: 100%;
   max-width: 100%;
+  padding: 76px 0 92px 0;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  width: 1488px;
+  height: 1px;
+  background: linear-gradient(90deg, hsla(0, 0%, 67%, 0.7) 0%, hsla(0, 0%, 25%, 0.7) 96.2%);
+}
+
+.timeline-item:last-child {
+  padding: 76px 0;
+}
+
+.timeline-item:last-child::after {
+  display: none;
 }
 
 .timeline-year {
-  font-size: 16px;
+  font-size: 36px;
   font-weight: 400;
+  line-height: 42px;
   color: var(--text-light);
 }
 
 .timeline-description {
-  font-size: 16px;
+  font-size: 36px;
   font-weight: 400;
+  line-height: 42px;
   color: var(--text-light);
-  line-height: 1.6;
   opacity: 0.9;
 }
 
 /* Right Column - Sticky Image */
 .about-image-container {
   position: relative;
-  height: 150vh;
-  overflow: hidden;
+  overflow: visible;
   margin: 0;
   padding: 0;
   width: 691px;
-  display: flex;
-  justify-content: flex-end;
+  align-self: start;
 }
 
 .sticky-image-wrapper {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   width: 691px;
-  height: 150vh;
+  height: 100vh;
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
   margin: 0;
   padding: 0;
+  z-index: 1;
 }
 
 .about-portrait {
