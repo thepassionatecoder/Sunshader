@@ -53,23 +53,45 @@ async function start() {
   const u_time = gl.getUniformLocation(program, "u_time");
   const u_resolution = gl.getUniformLocation(program, "u_resolution");
   const u_mouse = gl.getUniformLocation(program, "u_mouse");
-  const u_scrollProgress = gl.getUniformLocation(program, "u_scrollProgress");
+  const u_loadingProgress = gl.getUniformLocation(program, "u_loadingProgress");
 
   let mouseX = 0;
   let mouseY = 0;
-  let scrollProgress = 0;
+  let loadingProgress = 0;
+  let isLoaded = false;
 
   // Smooth easing function (ease-in-out cubic)
   function easeInOutCubic(t) {
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
-  // Calculate scroll progress with smooth easing
-  function updateScrollProgress() {
-    const scrollY = window.scrollY;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const rawProgress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
-    scrollProgress = easeInOutCubic(rawProgress);
+  // Automatic loading animation
+  const loadingDuration = 3000; // 3 seconds
+  let loadingStartTime = null;
+
+  function updateLoadingProgress(timestamp) {
+    if (!loadingStartTime) {
+      loadingStartTime = timestamp;
+    }
+    
+    const elapsed = timestamp - loadingStartTime;
+    const rawProgress = Math.min(elapsed / loadingDuration, 1);
+    loadingProgress = easeInOutCubic(rawProgress);
+    
+    // When loading reaches 100%, show the home page
+    if (loadingProgress >= 1.0 && !isLoaded) {
+      isLoaded = true;
+      showHomePage();
+    }
+  }
+
+  function showHomePage() {
+    // Fade in the canvas/content
+    canvas.style.opacity = "1";
+    canvas.style.transition = "opacity 0.5s ease-in";
+    
+    // Enable scrolling after loading
+    document.body.style.overflow = "auto";
   }
 
   window.addEventListener("mousemove", (e) => {
@@ -77,18 +99,18 @@ async function start() {
     mouseY = -((e.clientY / canvas.height) * 2 - 1);
   });
 
-  window.addEventListener("scroll", () => {
-    updateScrollProgress();
-  });
-
-  // Initialize scroll progress
-  updateScrollProgress();
+  // Initialize: hide canvas initially, will fade in when loaded
+  canvas.style.opacity = "0";
+  document.body.style.overflow = "hidden";
 
   function render(t) {
+    // Update loading progress automatically
+    updateLoadingProgress(t);
+    
     gl.uniform1f(u_time, t * 0.001);
     gl.uniform2f(u_resolution, canvas.width, canvas.height);
     gl.uniform2f(u_mouse, mouseX, mouseY);
-    gl.uniform1f(u_scrollProgress, scrollProgress);
+    gl.uniform1f(u_loadingProgress, loadingProgress);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     requestAnimationFrame(render);
